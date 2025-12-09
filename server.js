@@ -9,6 +9,12 @@ app.use(cors());
 app.use(express.json());
 // Connect MongoDB
 connectDB();
+
+const authRoutes = require("./routes/authRoutes");
+const bookingRoutes = require("./routes/bookingRoutes");
+
+app.use("/api/auth", authRoutes);
+app.use("/api/booking", bookingRoutes);
 // Default route
 app.get("/", (req, res) => {
   res.send("Node.js backend server is running!");
